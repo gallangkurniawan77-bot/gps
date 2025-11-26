@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kirim Lokasi ke WhatsApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+<h2>Mengambil lokasi...</h2>
+<p>Tunggu sebentar, lokasi Anda sedang diproses.</p>
+
+<script>
+function sendToWhatsApp(lat, lng) {
+    // ====== GANTI NOMOR WHATSAPP TUJUAN ======
+    let phone = "6282325432617"; // format internasional (62 untuk Indonesia)
+
+    let googleMapsLink = `https://www.google.com/maps?q=${lat},${lng}`;
+    let message = `Lokasi Saya:%0ALat: ${lat}%0ALng: ${lng}%0A${googleMapsLink}`;
+
+    // Format URL WhatsApp
+    let waUrl = `https://wa.me/${phone}?text=${message}`;
+
+    // Redirect ke WhatsApp
+    window.location.href = waUrl;
+}
+
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(pos) {
+            let lat = pos.coords.latitude;
+            let lng = pos.coords.longitude;
+
+            sendToWhatsApp(lat, lng);
+
+        }, function(err) {
+            document.body.innerHTML = "<h2>GPS gagal: " + err.message + "</h2>";
+        });
+    } else {
+        document.body.innerHTML = "<h2>Perangkat tidak mendukung GPS</h2>";
+    }
+}
+
+getLocation();
+</script>
+
+</body>
+</html>
